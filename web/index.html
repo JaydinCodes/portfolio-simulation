@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive portfolio risk analysis showcase for the R portfolio simulation engine.">
+<meta name="color-scheme" content="dark"><title>Portfolio Risk / Simulation Lab</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 19 9 11l4 4 7-10M15 5h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>QUANT<span class="accent">/</span>LAB <small>PORTFOLIO ENGINE</small></span></a><a class="source" href="https://github.com/JaydinCodes/portfolio-simulation" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">&#8599;</span></a></header>
+<main>
+<section class="intro"><div><p class="eyebrow"><span class="dot"></span> INTERACTIVE RESEARCH DEMO</p><h1>Portfolio risk<span class="accent">.</span></h1><p class="lede">Explore simulated downside exposure across statistical risk models.</p></div><div class="data-controls"><span id="sourceBadge" class="pill">SAMPLE DATA</span><label class="upload" for="upload">Load R export <span aria-hidden="true">&#8593;</span></label><input id="upload" type="file" accept=".json,application/json" class="sr-only"></div></section>
+<div class="notice" id="notice" role="status">Illustrative synthetic returns. Load an R export to explore actual saved engine results.</div>
+<div class="workspace">
+<aside class="panel settings"><div class="section-head"><div><p class="kicker">01 / PARAMETERS</p><h2>Simulation setup</h2></div></div>
+<label for="model">Risk model</label><select id="model"></select>
+<label for="confidence">Confidence level</label><select id="confidence"><option value=".90">90%</option><option value=".95" selected>95%</option><option value=".99">99%</option></select>
+<p class="hint" id="modelHint">Select a model to explore its simulated losses.</p>
+<button id="run">Update analysis <span aria-hidden="true">&#8594;</span></button>
+<div class="rule"></div><p class="kicker">PORTFOLIO ALLOCATION</p><h2 class="small-title">Underlying assets</h2><div id="allocation"></div><div class="rule"></div><dl class="facts"><div><dt>Horizon</dt><dd>1 trading day</dd></div><div><dt>Simulation count</dt><dd id="count">--</dd></div><div><dt>Historical observations</dt><dd id="observations">--</dd></div><div><dt>Stress factor</dt><dd id="stress">--</dd></div><div><dt>Sample period</dt><dd id="period">--</dd></div></dl></aside>
+<section class="results" aria-label="Risk analysis">
+<div class="metrics"><article class="panel stat"><p>VALUE AT RISK <span>VaR</span></p><strong id="varValue">--</strong><small id="varCaption">Loss threshold</small></article><article class="panel stat"><p>CONDITIONAL VaR <span>CVaR</span></p><strong id="cvarValue">--</strong><small>Mean loss at or beyond VaR</small></article><article class="panel stat"><p>TAIL PROBABILITY</p><strong id="tailValue">--</strong><small>Nominal tail probability</small></article></div>
+<article class="panel distribution"><div class="section-head"><div><p class="kicker">02 / DISTRIBUTION</p><h2>Simulated portfolio losses</h2></div><span class="tag" id="activeModel">Bootstrap</span></div><div class="legend"><span><i></i> Simulated outcomes</span><span><i class="tail"></i> VaR tail</span><span><i class="line"></i> VaR threshold</span></div><svg id="histogram" viewBox="0 0 760 270" role="img" aria-label="Histogram of simulated portfolio losses"></svg><div class="chart-foot"><span>Negative loss = gain</span><span>Positive loss = loss</span></div></article>
+<article class="panel comparison"><div class="section-head"><div><p class="kicker">03 / MODEL COMPARISON</p><h2>Downside exposure by model</h2></div><span id="compareAlpha" class="tag">95% confidence</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Simulation model</th><th scope="col">VaR</th><th scope="col">CVaR</th><th scope="col">Tail severity</th></tr></thead><tbody id="compareRows"></tbody></table></div></article>
+<article class="panel validation"><div class="section-head"><div><p class="kicker">04 / MODEL VALIDATION</p><h2>Rolling backtest</h2></div><span class="tag" id="validationTag">No saved results</span></div><p class="hint" id="validationNote">Backtest statistics are only shown when an actual R artifact is loaded.</p><div class="validation-grid"><div><small>Observed breaches</small><strong id="observed">--</strong></div><div><small>Expected breaches</small><strong id="expected">--</strong></div><div><small>Kupiec p-value</small><strong id="kupiec">--</strong></div><div><small>Observations tested</small><strong id="tested">--</strong></div></div></article>
+</section></div>
+</main><footer><span>R / Monte Carlo / Risk engineering</span><span>Research demonstration &middot; Not investment advice &middot; No live market feed</span></footer>
+</div>
+</body></html>
